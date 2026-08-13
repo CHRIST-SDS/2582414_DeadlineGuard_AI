@@ -1,4 +1,4 @@
-# DeadlineGuard AI 🎓
+# DeadlineGuard AI 
 
 **An AI-powered auto-tracker for scholarship, internship, and competition
 deadlines — built entirely with local, open-source AI models (no cloud APIs).**
@@ -28,14 +28,14 @@ each match — all running locally, with no cloud API dependency.
 
 ## Features
 
-- 📥 **Multi-source ingestion** — plain text notices and scanned/photographed notices (via OCR)
-- 🤖 **Local LLM extraction** — Ollama (`qwen2.5-coder:7b`) converts messy notice text into structured data (title, eligibility, deadline, amount, link)
-- ✅ **Two-layer eligibility matching**
+- **Multi-source ingestion** — plain text notices and scanned/photographed notices (via OCR)
+- **Local LLM extraction** — Ollama (`qwen2.5-coder:7b`) converts messy notice text into structured data (title, eligibility, deadline, amount, link)
+- **Two-layer eligibility matching**
   - Hard filter: CGPA cutoff (binary pass/fail)
   - Soft matching: semantic similarity between student profile and opportunity, via sentence embeddings
-- 📊 **Priority ranking** — combines relevance score with deadline urgency into a single ranked order
-- 🎨 **Local image generation** — Stable Diffusion (SD-Turbo) generates a decorative background for each match; accurate details (title, deadline, amount) are overlaid with precise, non-AI text rendering (AI image models can't reliably render legible text, so this hybrid approach guarantees correctness)
-- 🖥️ **Interactive dashboard** — Streamlit app with colorful priority-ranked cards, live countdown timers, and on-demand alert card generation
+- **Priority ranking** — combines relevance score with deadline urgency into a single ranked order
+- **Local image generation** — Stable Diffusion (SD-Turbo) generates a decorative background for each match; accurate details (title, deadline, amount) are overlaid with precise, non-AI text rendering (AI image models can't reliably render legible text, so this hybrid approach guarantees correctness)
+- **Interactive dashboard** — Streamlit app with colorful priority-ranked cards, live countdown timers, and on-demand alert card generation
 
 ---
 
