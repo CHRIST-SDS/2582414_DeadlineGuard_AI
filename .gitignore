@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+deadlineguard.db
+outputs/alerts/*.png
+huggingface_cache/
+.cache/
+data/my_profile.json
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
