@@ -165,25 +165,6 @@ deadlineguard-ai/
     └── demo.mp4
 ```
 
----
-
-## Known Limitations
-
-1. **Manual notice collection** — notices must be found and saved as `.txt` files by the user; there's no automatic email, WhatsApp, or website scraping yet.
-2. **OCR implemented but not fully validated** — `src/ocr.py` and image-file support exist in the pipeline, but haven't yet been tested at scale on real notice-board photos.
-3. **Limited input format** — extraction currently depends on reasonably well-formed text; very unusual formats may need prompt tuning.
-4. **No automatic update detection** — changed deadlines or newly posted notices aren't detected automatically; re-running extraction is manual.
-5. ~~Duplicate handling~~ — **fixed**: re-running extraction on the same source file now replaces the old entry rather than creating duplicates.
-6. **Matching quality depends on extraction quality** — if a notice is extracted incorrectly or incompletely, downstream eligibility/ranking inherits that error. Confidence flagging mitigates but doesn't eliminate this.
-7. **Local-only by design** — running entirely on one machine improves privacy and avoids API costs, but means no multi-device sync or cloud access.
-8. ~~Student profile re-entry~~ — **fixed**: the dashboard now saves and reloads your profile automatically (see "Remember my profile" checkbox).
-9. **No application status tracking** — the system shows what a student qualifies for, but doesn't yet track whether they've applied, been shortlisted, or rejected.
-10. **Small proof-of-concept dataset** — 3 real notices demonstrate the workflow correctly, but a larger, more varied dataset would be needed to validate performance at real-world scale.
-
-**The core limitation to highlight:** this system solves the *matching* problem well — but not yet the *notice collection* problem. Automating ingestion (web scraping, email parsing at scale) is the natural next phase of work.
-
----
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
