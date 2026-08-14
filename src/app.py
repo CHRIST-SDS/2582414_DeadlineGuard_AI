@@ -22,6 +22,29 @@ st.set_page_config(page_title="DeadlineGuard AI", page_icon="🎓", layout="wide
 PROFILE_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "my_profile.json")
 
 
+def clean_html_field(text) -> str:
+    """Strips blank lines/collapses whitespace, AND escapes < > characters
+    from any AI-extracted text before it goes into an HTML card. Without
+    this, a notice whose title contains embedded blank lines or literal
+    HTML-like text can break Streamlit's markdown parser or get
+    interpreted as real HTML tags, corrupting the card layout (this
+    happened with a couple of bulk-pasted notices)."""
+    import html
+    if not text:
+        return ""
+    collapsed = " ".join(str(text).split())
+    return html.escape(collapsed)
+
+
+def delete_opportunity(opp_id: int):
+    import sqlite3
+    db_path = os.path.join(os.path.dirname(__file__), "..", "deadlineguard.db")
+    conn = sqlite3.connect(db_path)
+    conn.execute("DELETE FROM opportunities WHERE id = ?", (opp_id,))
+    conn.commit()
+    conn.close()
+
+
 def load_saved_profile() -> dict:
     """Loads the last-saved profile, if one exists. Returns sensible
     defaults otherwise, so first-time use works with no extra steps."""
@@ -249,17 +272,18 @@ else:
         else:
             stub_label, stub_value, stub_unit, stub_class = "Closes in", str(days), "days", "ok"
 
-        amount_line = f"💰 {r['amount']}<br>" if r.get("amount") else ""
-        link_line = f'<a href="{r["apply_link"]}" target="_blank">Apply now →</a>' if r.get("apply_link") else ""
+        amount_line = f"💰 {clean_html_field(r['amount'])}<br>" if r.get("amount") else ""
+        link_line = f'<a href="{clean_html_field(r["apply_link"])}" target="_blank">Apply now →</a>' if r.get("apply_link") else ""
         expired_pill = ' <span class="pill pill-expired">EXPIRED</span>' if is_expired else ''
         main_class = "ticket-main expired" if is_expired else "ticket-main"
+        safe_title_html = clean_html_field(r['title']) or "Untitled Opportunity"
 
         st.markdown(f"""
         <div class="ticket">
             <div class="{main_class}">
                 <div class="type-bar type-{opp_type}"></div>
                 <span class="pill pill-eligible">ELIGIBLE</span><span class="pill pill-type">{opp_type.upper()}</span>{expired_pill}
-                <div class="ticket-title">{r['title']}</div>
+                <div class="ticket-title">{safe_title_html}</div>
                 <div class="ticket-meta">
                     Priority {r['priority_score']} · Relevance {r['relevance_score']}<br>
                     {amount_line}{link_line}
@@ -279,12 +303,17 @@ else:
         safe_title = "".join(c if c.isalnum() else "_" for c in (r.get("title") or "alert"))[:40]
         image_path = os.path.join(os.path.dirname(__file__), "..", "outputs", "alerts", f"{safe_title}.png")
 
-        img_col1, img_col2 = st.columns([1, 4])
+        img_col1, img_col2, img_col3 = st.columns([2, 1, 4])
         with img_col1:
             if st.button("🎨 Generate Alert Card", key=f"gen_{r['title']}"):
                 with st.spinner("Generating image (first time may take a minute)..."):
                     from generate_alert import generate_alert_card
                     generate_alert_card(r)
+                st.rerun()
+        with img_col2:
+            if st.button("🗑️ Delete", key=f"del_{r['id']}"):
+                delete_opportunity(r['id'])
+                st.session_state.results = None
                 st.rerun()
         if os.path.exists(image_path):
             st.image(image_path, width=350, caption="Shareable alert card")

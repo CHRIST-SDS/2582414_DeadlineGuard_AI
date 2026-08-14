@@ -112,6 +112,7 @@ def match_student(student: dict, opportunities: list) -> list:
         deadline = opp.get("deadline_date")
         priority = priority_score(relevance, deadline) if passed else 0.0
         results.append({
+            "id": opp.get("id"),
             "title": opp.get("title"),
             "type": opp.get("type"),
             "deadline": deadline,
