@@ -1,6 +1,5 @@
 # Models
 
-This folder is intentionally empty in the repository.
 
 Both AI models used by this project are downloaded automatically at
 runtime, not stored in the repo (they're multi-GB, which doesn't
