@@ -1,6 +1,6 @@
 # DeadlineGuard AI 
 
-**An AI-powered eligibility matcher for scholarship, internship, and competition
+**An AI-powered eligibility matcher for scholarship, internship
 notices — built entirely with local, open-source AI models (no cloud APIs).**
 
 ---
