@@ -1,7 +1,7 @@
 # DeadlineGuard AI 
 
-**An AI-powered auto-tracker for scholarship, internship, and competition
-deadlines — built entirely with local, open-source AI models (no cloud APIs).**
+**An AI-powered eligibility matcher for scholarship, internship, and competition
+notices — built entirely with local, open-source AI models (no cloud APIs).**
 
 ---
 
@@ -18,11 +18,13 @@ At the same time, placement/scholarship cell staff spend real hours
 manually re-typing and forwarding the same notices across multiple
 channels — a repetitive, error-prone task.
 
-**DeadlineGuard AI** solves this by automatically reading notices from
-multiple sources, extracting structured details using a local LLM,
-matching them against a student's eligibility, ranking them by priority
-(fit + deadline urgency), and generating a shareable visual alert card for
-each match — all running locally, with no cloud API dependency.
+**DeadlineGuard AI** solves the "is it worth reading" problem — once a notice
+is pasted or uploaded, it automatically extracts structured details using
+a local LLM, matches them against a student's eligibility, ranks them by
+priority (fit + deadline urgency), and generates a shareable visual alert
+card for each match — all running locally, with no cloud API dependency.
+(Note: collecting notices from email/portals is currently manual — see
+Known Limitations.) 
 
 ---
 
