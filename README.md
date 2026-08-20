@@ -7,7 +7,7 @@ notices — built entirely with local, open-source AI models (no cloud APIs).**
 
 ## Problem Statement
 
-University students miss scholarships, internships, and competitions not
+University students miss scholarships, internships not
 because the opportunities don't exist, but because information about them
 is scattered across notice boards, email circulars, WhatsApp groups, and
 external portals — with no single place to check, and no way to quickly
